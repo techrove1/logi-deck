@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Logistics Venture | CE Creates</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #06101F;
+    --blue:   #0047CC;
+    --sky:    #1A6FFF;
+    --gold:   #F5A623;
+    --teal:   #00C6A2;
+    --white:  #FFFFFF;
+    --off:    #F4F6FA;
+    --muted:  #8A94A6;
+    --border: rgba(255,255,255,0.08);
+    --card:   rgba(255,255,255,0.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0A0E1A;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* ── PAGE / SLIDE WRAPPER ─────────────────────────────────── */
+  .slide {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 80px;
+  }
+
+  @media print {
+    .slide { page-break-after: always; min-height: 100vh; }
+  }
+
+  /* ── BACKGROUNDS ─────────────────────────────────────────── */
+  .bg-navy  { background: #06101F; }
+  .bg-dark  { background: #08111E; }
+  .bg-light { background: var(--off); color: #111827; }
+  .bg-blue  { background: linear-gradient(135deg, #0033AA 0%, #0057FF 100%); }
+  .bg-mesh  {
+    background: #06101F;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(0,87,255,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(0,198,162,0.10) 0%, transparent 60%);
+  }
+
+  /* ── NOISE GRAIN TEXTURE ─────────────────────────────────── */
+  .slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+  }
+
+  .bg-light::after { opacity: 0.2; }
+
+  /* ── GRID LINES DECORATION ───────────────────────────────── */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── TYPOGRAPHY ──────────────────────────────────────────── */
+  .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 2px;
+    background: var(--sky);
+    border-radius: 2px;
+  }
+  .label.gold { color: var(--gold); }
+  .label.gold::before { background: var(--gold); }
+  .label.teal { color: var(--teal); }
+  .label.teal::before { background: var(--teal); }
+  .label.dark { color: var(--blue); }
+  .label.dark::before { background: var(--blue); }
+
+  h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .serif { font-family: 'DM Serif Display', serif; font-style: italic; }
+  .highlight { color: var(--sky); }
+  .highlight-gold { color: var(--gold); }
+  .highlight-teal { color: var(--teal); }
+
+  .body-lg { font-size: 18px; color: rgba(255,255,255,0.72); line-height: 1.7; }
+  .body-md { font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.65; }
+  .body-sm { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  .body-lg.dark-text { color: #374151; }
+  .body-md.dark-text { color: #6B7280; }
+
+  /* ── LAYOUT HELPERS ──────────────────────────────────────── */
+  .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .cols-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+  .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .cols-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; }
+  .cols-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
+
+  .flex-row { display: flex; align-items: center; gap: 20px; }
+  .flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+  .mt-8  { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mt-32 { margin-top: 32px; }
+  .mt-40 { margin-top: 40px; }
+  .mt-48 { margin-top: 48px; }
+
+  .mb-8  { margin-bottom: 8px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mb-24 { margin-bottom: 24px; }
+
+  /* ── CARDS ───────────────────────────────────────────────── */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 28px 32px;
+  }
+  .card-blue {
+    background: linear-gradient(135deg, rgba(0,71,204,0.25) 0%, rgba(0,87,255,0.15) 100%);
+    border: 1px solid rgba(0,87,255,0.3);
+    border-radius: 16px;
+    padding: 28px 32px;
+  }
+  .card-teal {
+    background: rgba(0,198,162,0.08);
+    border: 1px solid rgba(0,198,162,0.2);
+    border-radius: 16px;
+    padding: 28px 32px;
+  }
+  .card-gold {
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 16px;
+    padding: 28px 32px;
+  }
+  .card-light {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 28px 32px;
+    color: #111827;
+  }
+  .card-light .body-md { color: #6B7280; }
+
+  /* ── STAT BLOCKS ─────────────────────────────────────────── */
+  .stat-big {
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    margin-top: 8px;
+    letter-spacing: 0.01em;
+  }
+
+  /* ── BADGES ──────────────────────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .badge-blue { background: rgba(0,87,255,0.15); color: #5B9FFF; border: 1px solid rgba(91,159,255,0.25); }
+  .badge-teal { background: rgba(0,198,162,0.12); color: #00C6A2; border: 1px solid rgba(0,198,162,0.25); }
+  .badge-gold { background: rgba(245,166,35,0.12); color: #F5A623; border: 1px solid rgba(245,166,35,0.25); }
+  .badge-red  { background: rgba(239,68,68,0.12);  color: #F87171; border: 1px solid rgba(248,113,113,0.25); }
+  .badge-dark { background: rgba(0,0,0,0.08); color: #374151; border: 1px solid #E5E7EB; }
+
+  /* ── NUMBER BULLETS ──────────────────────────────────────── */
+  .num-list { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+  .num-list li { display: flex; gap: 16px; align-items: flex-start; }
+  .num-circle {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    margin-top: 2px;
+  }
+  .num-circle.gold { background: var(--gold); color: #111; }
+  .num-circle.teal { background: var(--teal); color: #111; }
+
+  /* ── CHECK LIST ──────────────────────────────────────────── */
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .check-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: rgba(255,255,255,0.75); }
+  .check-list li::before {
+    content: '✓';
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0,198,162,0.15);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .check-list.dark li { color: #374151; }
+  .check-list.dark li::before { background: rgba(0,71,204,0.1); color: var(--blue); }
+
+  /* ── DIVIDER ─────────────────────────────────────────────── */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 32px 0;
+  }
+  .divider.dark-div { background: #E5E7EB; }
+
+  /* ── PILL TAGS ───────────────────────────────────────────── */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ── SLIDE NUMBER ────────────────────────────────────────── */
+  .slide-num {
+    position: absolute;
+    bottom: 32px;
+    right: 48px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+  }
+  .slide-num.dark { color: rgba(0,0,0,0.18); }
+  .brand-corner {
+    position: absolute;
+    bottom: 32px;
+    left: 80px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.18);
+    text-transform: uppercase;
+  }
+  .brand-corner.dark { color: rgba(0,0,0,0.18); }
+
+  /* ── TIMELINE ────────────────────────────────────────────── */
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+  }
+  .timeline-item { padding: 0 16px; text-align: center; }
+  .timeline-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .dot-blue { background: var(--blue); }
+  .dot-sky  { background: var(--sky); }
+  .dot-teal { background: var(--teal); color: #111; }
+
+  /* ── WORKFLOW FLOW ───────────────────────────────────────── */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+  }
+  .flow-box {
+    flex: 1;
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .flow-arrow {
+    font-size: 20px;
+    color: rgba(255,255,255,0.3);
+    padding: 0 8px;
+    flex-shrink: 0;
+  }
+
+  /* ── PROGRESS BAR ────────────────────────────────────────── */
+  .progress-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 14px; }
+  .progress-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 100px; }
+
+  /* ── QUOTE ───────────────────────────────────────────────── */
+  .quote-block {
+    border-left: 3px solid var(--sky);
+    padding-left: 24px;
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  /* ── TABLE ───────────────────────────────────────────────── */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.8);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* ── ICON CIRCLE ─────────────────────────────────────────── */
+  .icon-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── BIG SPLIT LAYOUT ────────────────────────────────────── */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+  .split-left  { padding: 80px; display: flex; flex-direction: column; justify-content: center; }
+  .split-right { padding: 80px; display: flex; flex-direction: column; justify-content: center; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 01, COVER
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-navy grid-bg" style="min-height:100vh; padding: 0;">
+  <div class="split-layout">
+    <div class="split-left" style="background: linear-gradient(160deg, #06101F 0%, #0A1A35 100%);">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:28px;">
+          <div style="width:36px; height:36px; background: var(--sky); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:16px;">C</div>
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.12em; color:rgba(255,255,255,0.5); text-transform:uppercase;">CE Creates</span>
+        </div>
+
+        <div class="label" style="margin-bottom:16px;">Venture Associate Case Study · 2026</div>
+
+        <h1 style="font-size:clamp(36px,4.5vw,60px);">
+          AI-Native<br>
+          <span class="highlight">Freight</span><br>
+          Workflow<br>
+          Engine
+        </h1>
+
+        <p class="body-lg" style="margin-top:20px; max-width:400px;">
+          Automating the operational spine of global freight, starting with the GCC's $39B logistics market.
+        </p>
+
+        <div style="margin-top:28px; display:flex; gap:16px; flex-wrap:wrap;">
+          <span class="badge badge-blue">Zero-to-One GTM Plan</span>
+          <span class="badge badge-teal">90-Day Execution</span>
+
+        </div>
+
+        <div style="margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:12px; color:rgba(255,255,255,0.35); font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Prepared by</div>
+          <div style="font-size:15px; font-weight:700; color:rgba(255,255,255,0.85);">Nazeeb Ahmad</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px;">Venture Associate Application · CE Creates</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-right" style="background: linear-gradient(160deg, #0A1828 0%, #06101F 100%); position:relative;">
+      <!-- Big decorative number -->
+      <div style="position:absolute; top:40px; right:40px; font-size:200px; font-weight:900; color:rgba(0,87,255,0.06); line-height:1; user-select:none;">AI</div>
+
+      <div>
+        <div class="label gold" style="margin-bottom:32px;">The Opportunity</div>
+
+        <div style="display:flex; flex-direction:column; gap:32px;">
+          <div>
+            <div class="stat-big highlight">$39B</div>
+            <div class="stat-label">UAE logistics market in 2024</div>
+          </div>
+          <div style="height:1px; background:rgba(255,255,255,0.06);"></div>
+          <div>
+            <div class="stat-big" style="color:var(--gold);">50–60%</div>
+            <div class="stat-label">of operator time lost to manual coordination</div>
+          </div>
+          <div style="height:1px; background:rgba(255,255,255,0.06);"></div>
+          <div>
+            <div class="stat-big highlight-teal">7% CAGR</div>
+            <div class="stat-label">Market growth vs 4% forwarder revenue growth, the gap is the opportunity</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:absolute; bottom:40px; right:40px; font-size:12px; color:rgba(255,255,255,0.18); font-weight:600; letter-spacing:0.1em;">01 / 12</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 02, THE THESIS
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-mesh" style="padding:72px 80px;">
+  <div class="label" style="margin-bottom:16px;">The Thesis</div>
+  <div style="max-width:800px; margin-bottom:40px;">
+    <h2>The <span class="serif highlight">2026 Unlock:</span> AI that operates in the channels freight forwarding actually runs on</h2>
+    <p class="body-lg" style="margin-top:20px;">For two decades, everyone tried to automate freight coordination. It failed because the actual work happens in WhatsApp, voice notes, and PDFs: channels software could not read. GPT-4 class models changed this. The window is open now.</p>
+  </div>
+
+  <div class="cols-3" style="margin-bottom:28px;">
+    <div class="card" style="border-top: 3px solid var(--sky);">
+      <div class="icon-circle" style="background:rgba(0,87,255,0.12);">📧</div>
+      <h3 style="font-size:18px; margin-bottom:10px;">The Problem</h3>
+      <p class="body-md">50–60% of operator time consumed by manual communication, chasing quotes, exchanging documents, monitoring transit, reconciling invoices across email and WhatsApp.</p>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--gold);">
+      <div class="icon-circle" style="background:rgba(245,166,35,0.12);">🔒</div>
+      <h3 style="font-size:18px; margin-bottom:10px;">Why It Wasn't Solved</h3>
+      <p class="body-md">Freight coordination runs on unstructured, multi-modal channels. Pre-LLM, no software could parse voice notes, WhatsApp threads, and PDF attachments in a single workflow.</p>
+    </div>
+    <div class="card" style="border-top: 3px solid var(--teal);">
+      <div class="icon-circle" style="background:rgba(0,198,162,0.12);">🔓</div>
+      <h3 style="font-size:18px; margin-bottom:10px;">Why Now</h3>
+      <p class="body-md">LLMs operate natively in these channels. The coordination layer between forwarders and counterparties is, for the first time, automatable at production scale.</p>
+    </div>
+  </div>
+
+  <div style="padding:18px 24px; background:rgba(0,198,162,0.07); border-radius:12px; border:1px solid rgba(0,198,162,0.18); margin-bottom:20px; display:flex; gap:20px; align-items:flex-start;">
+    <div style="font-size:22px; flex-shrink:0; margin-top:2px;">🔍</div>
+    <div>
+      <div style="font-size:11px; font-weight:700; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px;">Field Validation: Independent of Case Brief</div>
+      <p style="font-size:14px; color:rgba(255,255,255,0.85); line-height:1.6; font-style:italic; margin-bottom:4px;">"Rate quoting is our biggest daily bottleneck. We have 3 people on it full-time and zero software support. It's all WhatsApp, carrier emails, and Excel."</p>
+      <div style="font-size:12px; color:rgba(255,255,255,0.45); font-weight:600;">Operations Head, FLG (Dubai-based mid-market freight forwarder) · informal discovery call</div>
+    </div>
+  </div>
+
+  <div class="card-blue" style="padding:28px 36px;">
+    <div style="display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center;">
+      <div>
+        <div class="label" style="margin-bottom:12px;">CE Creates' Compounding Advantage</div>
+        <p style="font-size:18px; font-weight:600; line-height:1.5; color:rgba(255,255,255,0.9);">
+          Live operator access compresses the "do things that don't scale" phase from 18 months to <span class="highlight">60 days</span>, every cold-start competitor has to rebuild what CE Creates already has.
+        </p>
+      </div>
+      <div style="text-align:center; padding:20px 28px; background:rgba(0,87,255,0.15); border-radius:12px; min-width:160px;">
+        <div class="stat-big highlight">60d</div>
+        <div class="stat-label">to production-grade training data</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner">CE Creates</div>
+  <div class="slide-num">02 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 03, THE HIDDEN LAYER
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-dark" style="padding:72px 80px;">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; height:100%;">
+    <div>
+      <div class="label teal" style="margin-bottom:20px;">The Root Cause</div>
+      <h2>The invisible layer <span class="serif">everyone ignores</span></h2>
+      <p class="body-lg" style="margin-top:20px; margin-bottom:36px;">
+        Existing software solves the wrong problem. TMS/ERP captures records. Portals display data. But <em>nobody</em> has automated the coordination layer between forwarders and their counterparties.
+      </p>
+
+      <div class="quote-block" style="margin-bottom:36px;">
+        "Even at digitally mature forwarders, this layer runs on email, WhatsApp, voice, and spreadsheets."
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:rgba(239,68,68,0.08); border-radius:12px; border:1px solid rgba(239,68,68,0.15);">
+          <span style="font-size:20px;">❌</span>
+          <div>
+            <div style="font-weight:600; font-size:14px; color:#F87171;">Digital Freight Forwarders</div>
+            <div class="body-sm">Act as forwarders themselves, not platforms for forwarders</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px; padding:16px 20px; background:rgba(239,68,68,0.08); border-radius:12px; border:1px solid rgba(239,68,68,0.15);">
+          <span style="font-size:20px;">❌</span>
+          <div>
+            <div style="font-weight:600; font-size:14px; color:#F87171;">TMS & ERP Platforms</div>
+            <div class="body-sm">Cover system-of-record layer but not operational work between systems</div>
+          </div>
+        </div>
+        <div style="padding:16px 20px; background:rgba(245,166,35,0.08); border-radius:12px; border:1px solid rgba(245,166,35,0.2);">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+            <span style="font-size:18px;">⚡</span>
+            <div style="font-weight:600; font-size:14px; color:#F59E0B;">Raft & Reform, live, funded, same layer</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+            <div style="padding:10px 12px; background:rgba(255,255,255,0.04); border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:5px;">RAFT (raft.ai)</div>
+              <div style="font-size:12px; color:rgba(255,255,255,0.8); line-height:1.5;">Auditable AI agents embedded in freight ops. US/Europe-first. Series A funded. Strong on compliance workflow.</div>
+            </div>
+            <div style="padding:10px 12px; background:rgba(255,255,255,0.04); border-radius:8px; border:1px solid rgba(255,255,255,0.06);">
+              <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:5px;">REFORM (reformhq.com)</div>
+              <div style="font-size:12px; color:rgba(255,255,255,0.8); line-height:1.5;">AI automation for freight forwarding. UK-based. Limited MENA presence. Document-first approach.</div>
+            </div>
+          </div>
+          <div style="padding:10px 12px; background:rgba(245,166,35,0.06); border-radius:8px; border-left:2px solid rgba(245,166,35,0.4);">
+            <div style="font-size:13px; font-weight:700; color:#F59E0B; margin-bottom:4px;">CE Creates wins on data velocity, not algorithm</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.65);">Both Raft and Reform are cold-start builds. Live operator access = <strong style="color:white;">60 days</strong> to production-grade training data vs. <strong style="color:rgba(255,255,255,0.5);">18 months</strong> for any MENA competitor starting from scratch.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="label" style="margin-bottom:24px;">Where Time Actually Goes</div>
+
+      <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:36px;">
+        <div class="progress-row">
+          <div class="progress-label">
+            <span style="font-size:14px; color:rgba(255,255,255,0.8);">Communication & Coordination</span>
+            <span style="font-weight:700; color:var(--sky);">55%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:55%; background:linear-gradient(90deg, var(--blue), var(--sky));"></div>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">
+            <span style="font-size:14px; color:rgba(255,255,255,0.8);">Document Handling</span>
+            <span style="font-weight:700; color:var(--gold);">20%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:20%; background:var(--gold);"></div>
+          </div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label">
+            <span style="font-size:14px; color:rgba(255,255,255,0.8);">Actual Value-Add Work</span>
+            <span style="font-weight:700; color:var(--teal);">25%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:25%; background:var(--teal);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-teal">
+        <div class="label teal" style="margin-bottom:12px;">The White Space</div>
+        <p style="font-size:16px; font-weight:600; color:rgba(255,255,255,0.9); line-height:1.6;">
+          Automate the 75% of operational time that is communication and document-handling, freeing operators to focus entirely on judgment, exceptions, and growth.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner">CE Creates</div>
+  <div class="slide-num">03 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 04, MARKET OPPORTUNITY
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-light" style="padding:72px 80px;">
+  <div class="label dark" style="margin-bottom:16px;">Market Opportunity</div>
+  <h2 style="color:#111827; max-width:700px;">A $56B market growing faster than the operators serving it</h2>
+
+  <div class="cols-4" style="margin-top:40px; margin-bottom:40px;">
+    <div class="card-light" style="text-align:center; padding:32px 24px;">
+      <div class="stat-big" style="color:var(--blue);">$39B</div>
+      <div style="font-size:13px; color:#6B7280; margin-top:8px; font-weight:500;">UAE Logistics Market<br>2024</div>
+    </div>
+    <div class="card-light" style="text-align:center; padding:32px 24px;">
+      <div class="stat-big" style="color:#059669;">$56B</div>
+      <div style="font-size:13px; color:#6B7280; margin-top:8px; font-weight:500;">UAE Logistics Market<br>2030</div>
+    </div>
+    <div class="card-light" style="text-align:center; padding:32px 24px;">
+      <div class="stat-big" style="color:var(--blue);">7%</div>
+      <div style="font-size:13px; color:#6B7280; margin-top:8px; font-weight:500;">Market CAGR<br>vs 4% revenue CAGR</div>
+    </div>
+    <div class="card-light" style="text-align:center; padding:32px 24px;">
+      <div class="stat-big" style="color:#DC2626;">3pts</div>
+      <div style="font-size:13px; color:#6B7280; margin-top:8px; font-weight:500;">Annual Margin<br>Compression Gap</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:40px;">
+    <div class="card-light">
+      <div class="label dark" style="margin-bottom:20px;">Customer Segments</div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:16px; align-items:flex-start; padding:16px; background:#F9FAFB; border-radius:10px; border:1px solid #E5E7EB;">
+          <span class="badge badge-dark">SMB</span>
+          <div>
+            <div style="font-weight:600; font-size:14px; color:#111827;">Owner-led, Excel-first</div>
+            <div style="font-size:13px; color:#6B7280; margin-top:4px;">Run entirely on spreadsheets. Fast buying decisions. Early pilots &amp; learning loops.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; align-items:flex-start; padding:16px; background:#F9FAFB; border-radius:10px; border:1px solid #E5E7EB;">
+          <span class="badge badge-blue">Mid-Market</span>
+          <div>
+            <div style="font-weight:600; font-size:14px; color:#111827;">Regional forwarders with basic TMS</div>
+            <div style="font-size:13px; color:#6B7280; margin-top:4px;">TMS for records, manual for work. Primary beachhead. Separate ops budget, high volume.</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:16px; align-items:flex-start; padding:16px; background:#F9FAFB; border-radius:10px; border:1px solid #E5E7EB;">
+          <span class="badge" style="background:rgba(245,166,35,0.12); color:#B45309; border-color:rgba(245,166,35,0.25);">Enterprise</span>
+          <div>
+            <div style="font-weight:600; font-size:14px; color:#111827;">Global forwarders on large ERP</div>
+            <div style="font-size:13px; color:#6B7280; margin-top:4px;">Same operational reality between systems. Scale play, Year 2+.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="card-light" style="flex:1;">
+        <div class="label dark" style="margin-bottom:12px;">Why Now</div>
+        <ul class="check-list dark" style="gap:12px;">
+          <li style="font-size:14px; color:#374151;">LLMs can now parse multi-modal freight comms (email, WhatsApp, PDFs)</li>
+          <li style="font-size:14px; color:#374151;">GCC logistics digitization mandate under Vision 2030</li>
+          <li style="font-size:14px; color:#374151;">Post-pandemic pressure forcing forwarder efficiency gains</li>
+          <li style="font-size:14px; color:#374151;">CE Creates has live operator access from day one, rare unfair advantage</li>
+        </ul>
+      </div>
+      <div style="padding:24px; background:linear-gradient(135deg, #0033AA, #0057FF); border-radius:16px; color:white;">
+        <div style="font-size:13px; font-weight:600; letter-spacing:0.1em; opacity:0.7; text-transform:uppercase; margin-bottom:8px;">Total Addressable (GCC + S. Asia)</div>
+        <div style="font-size:42px; font-weight:900; letter-spacing:-0.03em;">$8–12B</div>
+        <div style="font-size:13px; opacity:0.75; margin-top:4px;">serviceable within 5 years</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner dark">CE Creates</div>
+  <div class="slide-num dark">04 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 05, SOLUTION
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-blue" style="padding:72px 80px;">
+  <div class="label" style="margin-bottom:16px; color:rgba(255,255,255,0.7);">Proposed Solution</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
+    <div>
+      <h2 style="color:white; max-width:500px;">
+        An AI coordination engine that <span style="font-family:'DM Serif Display', serif; font-style:italic;">runs</span> your freight operations
+      </h2>
+      <p style="font-size:18px; color:rgba(255,255,255,0.8); margin-top:20px; line-height:1.7;">
+        Not a dashboard. Not a CRM. An <strong>intelligent workflow engine</strong> that reads, drafts, sends, chases, and reconciles, keeping humans in the loop only for judgment and approvals.
+      </p>
+
+      <div style="margin-top:36px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div style="width:44px; height:44px; background:rgba(255,255,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🤖</div>
+          <div>
+            <div style="font-weight:700; font-size:15px;">Reads all inbound comms</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.7);">Email, WhatsApp, voice, parsed and structured automatically</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div style="width:44px; height:44px; background:rgba(255,255,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">✍️</div>
+          <div>
+            <div style="font-weight:700; font-size:15px;">Drafts & sends responses</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.7);">Rate requests, document follow-ups, status updates, auto-drafted</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div style="width:44px; height:44px; background:rgba(255,255,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🔔</div>
+          <div>
+            <div style="font-weight:700; font-size:15px;">Escalates exceptions only</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.7);">Humans review edge cases, AI handles the routine 80%</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div style="width:44px; height:44px; background:rgba(255,255,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">📎</div>
+          <div>
+            <div style="font-weight:700; font-size:15px;">Syncs to existing TMS/ERP</div>
+            <div style="font-size:13px; color:rgba(255,255,255,0.7);">Plugs in as a layer, no rip-and-replace required</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="background:rgba(0,0,0,0.2); border-radius:20px; padding:32px; border:1px solid rgba(255,255,255,0.15);">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.12em; color:rgba(255,255,255,0.5); text-transform:uppercase; margin-bottom:20px;">Workflow Automation Flow</div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="padding:14px 18px; background:rgba(255,255,255,0.08); border-radius:10px; display:flex; align-items:center; gap:12px;">
+            <div style="width:28px; height:28px; background:rgba(0,87,255,0.4); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;">1</div>
+            <div style="font-size:14px; font-weight:500;">Inbound message received (any channel)</div>
+          </div>
+          <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:18px;">↓</div>
+          <div style="padding:14px 18px; background:rgba(255,255,255,0.08); border-radius:10px; display:flex; align-items:center; gap:12px;">
+            <div style="width:28px; height:28px; background:rgba(0,87,255,0.4); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;">2</div>
+            <div style="font-size:14px; font-weight:500;">AI classifies intent & extracts data</div>
+          </div>
+          <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:18px;">↓</div>
+          <div style="padding:14px 18px; background:rgba(0,198,162,0.15); border-radius:10px; border:1px solid rgba(0,198,162,0.25); display:flex; align-items:center; gap:12px;">
+            <div style="width:28px; height:28px; background:var(--teal); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#111;">3</div>
+            <div style="font-size:14px; font-weight:600; color:var(--teal);">Routine → Auto-execute (80%)</div>
+          </div>
+          <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:18px;">↓</div>
+          <div style="padding:14px 18px; background:rgba(245,166,35,0.12); border-radius:10px; border:1px solid rgba(245,166,35,0.2); display:flex; align-items:center; gap:12px;">
+            <div style="width:28px; height:28px; background:var(--gold); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:#111;">4</div>
+            <div style="font-size:14px; font-weight:600; color:var(--gold);">Exception → Human review (20%)</div>
+          </div>
+          <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:18px;">↓</div>
+          <div style="padding:14px 18px; background:rgba(255,255,255,0.08); border-radius:10px; display:flex; align-items:center; gap:12px;">
+            <div style="width:28px; height:28px; background:rgba(0,87,255,0.4); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;">5</div>
+            <div style="font-size:14px; font-weight:500;">TMS/ERP updated automatically</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-num">05 / 12</div>
+  <div class="brand-corner">CE Creates</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 06, MVP PRODUCT
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-dark" style="padding:72px 80px;">
+  <div class="label gold" style="margin-bottom:16px;">Early Product Direction · MVP</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;">
+    <div>
+      <h2 style="max-width:440px;">Four AI modules. <span class="highlight-gold serif">One workflow.</span></h2>
+      <p class="body-lg" style="margin-top:16px; margin-bottom:22px;">Rate quote automation end-to-end, from inbound WhatsApp to approved quote in under 90 seconds. Loop closed: request → parse → compare → approve → send → track.</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+        <div style="padding:16px 18px; background:rgba(0,87,255,0.09); border-radius:12px; border:1px solid rgba(0,87,255,0.22);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="font-size:15px;">📄</span>
+            <div style="font-size:10px; font-weight:700; color:var(--sky); letter-spacing:0.1em; text-transform:uppercase;">Module 1</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:white; margin-bottom:6px;">PDF / Email / WhatsApp Parser</div>
+          <p style="font-size:12px; color:rgba(255,255,255,0.65); line-height:1.5;">Extracts cargo specs, shipment details, and rate requests from any format: PDF attachments, email chains, WhatsApp voice notes, into clean structured data.</p>
+        </div>
+
+        <div style="padding:16px 18px; background:rgba(245,166,35,0.09); border-radius:12px; border:1px solid rgba(245,166,35,0.22);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="font-size:15px;">⚖️</span>
+            <div style="font-size:10px; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase;">Module 2</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:white; margin-bottom:6px;">Auto Quote & Compare Engine</div>
+          <p style="font-size:12px; color:rgba(255,255,255,0.65); line-height:1.5;">Queries 5–20 carriers in parallel, ranks by margin + transit time, drafts the winning quote in operator voice. Human reviews and approves in one click.</p>
+          <p style="font-size:11px; color:rgba(255,255,255,0.4); margin-top:6px; line-height:1.4;"><em>Phase 1: operator imports existing rate sheets. Phase 2: parse inbound carrier WhatsApps directly. Phase 3: carrier network.</em></p>
+        </div>
+
+        <div style="padding:16px 18px; background:rgba(0,198,162,0.09); border-radius:12px; border:1px solid rgba(0,198,162,0.22);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="font-size:15px;">🧾</span>
+            <div style="font-size:10px; font-weight:700; color:var(--teal); letter-spacing:0.1em; text-transform:uppercase;">Module 3</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:white; margin-bottom:6px;">Invoice-Level Data Intelligence</div>
+          <p style="font-size:12px; color:rgba(255,255,255,0.65); line-height:1.5;">Extracts line items from carrier invoices, cross-matches against booked rates, flags discrepancies. Catches overbilling that operators miss manually on every shipment.</p>
+        </div>
+
+        <div style="padding:16px 18px; background:rgba(255,255,255,0.05); border-radius:12px; border:1px solid rgba(255,255,255,0.12);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <span style="font-size:15px;">📊</span>
+            <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.45); letter-spacing:0.1em; text-transform:uppercase;">Module 4</div>
+          </div>
+          <div style="font-weight:700; font-size:14px; color:white; margin-bottom:6px;">Historical Intelligence Plugin</div>
+          <p style="font-size:12px; color:rgba(255,255,255,0.65); line-height:1.5;">Ingests past shipment records to build route benchmarks, carrier reliability scores, and seasonal rate patterns. Gets smarter with every deal closed.</p>
+        </div>
+      </div>
+
+      <div style="padding:14px 20px; background:rgba(0,198,162,0.08); border-radius:10px; border:1px solid rgba(0,198,162,0.2);">
+        <div style="font-size:11px; color:var(--teal); font-weight:700; letter-spacing:0.1em; margin-bottom:5px;">DEMO TARGET: 90-SECOND CYCLE</div>
+        <p style="font-size:13px; color:rgba(255,255,255,0.85); line-height:1.5; font-style:italic;">"WhatsApp request at 9:03am. Module 1 parses cargo specs. Module 2 queries 12 carriers. Draft quote ready for one-click approval at 9:04:27."</p>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="label" style="margin-bottom:4px;">Product Roadmap</div>
+
+      <div style="display:flex; flex-direction:column; gap:0;">
+        <div style="display:flex; gap:20px; align-items:flex-start; padding-bottom:24px; position:relative;">
+          <div style="position:relative; z-index:1;">
+            <div style="width:40px; height:40px; background:var(--sky); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0;">1</div>
+          </div>
+          <div style="position:absolute; left:20px; top:40px; bottom:0; width:1px; background:rgba(255,255,255,0.08); z-index:0;"></div>
+          <div>
+            <span class="badge badge-blue" style="margin-bottom:10px; font-size:11px;">Month 1–2</span>
+            <h3 style="font-size:16px; margin-bottom:8px;">Rate Quote MVP</h3>
+            <p style="font-size:13px; color:rgba(255,255,255,0.6);">Email/WhatsApp parsing · Auto-quote drafting · 3 pilot customers</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:20px; align-items:flex-start; padding-bottom:24px; position:relative;">
+          <div style="position:relative; z-index:1;">
+            <div style="width:40px; height:40px; background:var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0; color:#111;">2</div>
+          </div>
+          <div style="position:absolute; left:20px; top:40px; bottom:0; width:1px; background:rgba(255,255,255,0.08); z-index:0;"></div>
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:10px; font-size:11px;">Month 3–4</span>
+            <h3 style="font-size:16px; margin-bottom:8px;">Document Automation</h3>
+            <p style="font-size:13px; color:rgba(255,255,255,0.6);">B/L extraction · Customs docs · Invoice reconciliation</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:20px; align-items:flex-start; padding-bottom:24px; position:relative;">
+          <div style="position:relative; z-index:1;">
+            <div style="width:40px; height:40px; background:var(--teal); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0; color:#111;">3</div>
+          </div>
+          <div style="position:absolute; left:20px; top:40px; bottom:0; width:1px; background:rgba(255,255,255,0.08); z-index:0;"></div>
+          <div>
+            <span class="badge badge-teal" style="margin-bottom:10px; font-size:11px;">Month 5–6</span>
+            <h3 style="font-size:16px; margin-bottom:8px;">Transit Monitoring</h3>
+            <p style="font-size:13px; color:rgba(255,255,255,0.6);">Proactive delay alerts · Carrier comms automation · Customer updates</p>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:20px; align-items:flex-start;">
+          <div style="width:40px; height:40px; background:rgba(255,255,255,0.08); border:2px dashed rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0; color:rgba(255,255,255,0.4);">4</div>
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.06); border:1px dashed rgba(255,255,255,0.15); color:rgba(255,255,255,0.4); margin-bottom:10px; font-size:11px;">Month 7–12</span>
+            <h3 style="font-size:16px; margin-bottom:8px; color:rgba(255,255,255,0.5);">Full Coordination Layer</h3>
+            <p style="font-size:13px; color:rgba(255,255,255,0.4);">End-to-end workflow automation · Multi-market expansion</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner">CE Creates</div>
+  <div class="slide-num">06 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 07, IDEAL EARLY CUSTOMERS
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-light" style="padding:72px 80px;">
+  <div class="label dark" style="margin-bottom:16px;">GTM Strategy · Who We Target First</div>
+  <h2 style="color:#111827; margin-bottom:8px;">The ideal <span style="color:var(--blue);">beachhead</span> customer</h2>
+  <p style="color:#6B7280; font-size:17px; margin-bottom:40px;">Go narrow to prove value fast, then ride referrals up-market.</p>
+
+  <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:40px;">
+    <div>
+      <div class="card-light" style="margin-bottom:24px; border-left: 4px solid var(--blue); padding-left:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+          <div>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); margin-bottom:8px;">Primary Target · Beachhead</div>
+            <h3 style="color:#111827; font-size:22px;">Mid-Market GCC Freight Forwarders</h3>
+          </div>
+          <span class="badge badge-blue">50–200 staff</span>
+        </div>
+
+        <div style="padding:14px 18px; background:#EFF6FF; border-radius:10px; border:1px solid #DBEAFE; margin-bottom:16px;">
+          <div style="font-size:11px; font-weight:700; color:#1D4ED8; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">Meet Ahmed, the buyer</div>
+          <p style="font-size:13px; color:#1E3A5F; line-height:1.6; font-style:italic;">"Ops manager at a 45-person Dubai forwarder. Tuesday 9am: 34 unread WhatsApp messages, 11 rate requests pending, 3 carriers chasing documents. He quotes manually in Excel. His boss measures him on response time."</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:#9CA3AF; text-transform:uppercase; margin-bottom:8px;">Profile</div>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:13px; color:#374151;">
+              <li>✦ Dedicated ops budget</li>
+              <li>✦ Dubai/Abu Dhabi/Sharjah</li>
+              <li>✦ Basic TMS + manual coordination</li>
+              <li>✦ 500+ shipments/month</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:#9CA3AF; text-transform:uppercase; margin-bottom:8px;">Why Mid-Market First</div>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:6px; font-size:13px; color:#374151;">
+              <li>🔵 Separate ops decision-maker</li>
+              <li>🔵 Volume for fast model iteration</li>
+              <li>🔵 $600–1,000/mo ACV viable</li>
+              <li>🟢 High referral within networks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-light" style="margin-bottom:24px; border-left: 4px solid var(--gold); padding-left:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#B45309; margin-bottom:6px;">Secondary · Pilot Validation</div>
+            <h3 style="color:#111827; font-size:18px;">SMB Owner-Led Forwarders</h3>
+          </div>
+          <span class="badge" style="background:rgba(245,166,35,0.12); color:#B45309; border-color:rgba(245,166,35,0.3);">5–50 staff</span>
+        </div>
+        <p style="font-size:13px; color:#6B7280;">Fast buying decisions, Excel + WhatsApp stack. Useful for early pilots and learning loops, but unit economics require volume for sustainable ACV.</p>
+      </div>
+
+      <div class="card-light" style="border-left: 4px solid #9CA3AF; padding-left:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+          <div>
+            <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#6B7280; margin-bottom:6px;">Future · Year 2</div>
+            <h3 style="color:#111827; font-size:18px;">Enterprise / Global Forwarders</h3>
+          </div>
+          <span class="badge badge-dark">200+ staff</span>
+        </div>
+        <p style="font-size:13px; color:#6B7280;">TMS/ERP fully in place. Need AI to bridge inter-system gaps. Long procurement cycle, approach only after product is proven.</p>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="card-light" style="flex:1;">
+        <div class="label dark" style="margin-bottom:16px;">ICP Qualifying Criteria</div>
+        <ul class="check-list dark" style="gap:14px;">
+          <li style="font-size:14px; color:#374151;">Handles 50+ shipments/month</li>
+          <li style="font-size:14px; color:#374151;">Currently using WhatsApp or email for quotes</li>
+          <li style="font-size:14px; color:#374151;">Owner/ops manager is the decision-maker</li>
+          <li style="font-size:14px; color:#374151;">Licensed freight forwarder in UAE/KSA</li>
+          <li style="font-size:14px; color:#374151;">Willing to share process access for pilot</li>
+        </ul>
+      </div>
+
+      <div style="padding:24px; background:linear-gradient(135deg, #0033AA, #0057FF); border-radius:16px; color:white;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:0.1em; opacity:0.7; text-transform:uppercase; margin-bottom:8px;">Beachhead TAM</div>
+        <div style="font-size:36px; font-weight:900; letter-spacing:-0.03em;">~2,400</div>
+        <div style="font-size:13px; opacity:0.75; margin-top:4px;">Licensed freight forwarders in UAE alone</div>
+      </div>
+
+      <div style="padding:20px 24px; background:#FEF3C7; border-radius:12px; border:1px solid #FDE68A;">
+        <div style="font-size:12px; font-weight:700; color:#92400E; text-transform:uppercase; margin-bottom:8px;">Structural Advantage</div>
+        <p style="font-size:13px; color:#78350F; line-height:1.6;">CE Creates' operator network provides warm introductions. No cold outreach needed for first 10 customers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner dark">CE Creates</div>
+  <div class="slide-num dark">07 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 08, DISCOVERY & VALIDATION
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-mesh" style="padding:72px 80px;">
+  <div class="label teal" style="margin-bottom:16px;">GTM Strategy · Discovery & Validation Plan</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px;">
+    <div>
+      <h2 style="max-width:440px;">Validate with <span class="highlight-teal serif">operations</span>, not assumptions</h2>
+      <p class="body-lg" style="margin-top:20px; margin-bottom:32px;">Use CE Creates' live operator access to compress the typical discovery cycle from months to weeks.</p>
+
+      <div style="display:flex; flex-direction:column; gap:0;">
+        <div style="display:flex; gap:20px; padding:20px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="width:36px; height:36px; background:var(--teal); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#111; flex-shrink:0;">W1</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Operator Shadowing</div>
+            <p class="body-md">Embed with 2 partner operators for a full workweek. Map every touchpoint: tools, channels, counterparties, time spent per task.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; padding:20px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="width:36px; height:36px; background:var(--sky); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0;">W2</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Problem Interviews</div>
+            <p class="body-md">15 structured interviews with mid-market ops managers and owners. Focus: where do you lose the most time? What would 2 extra hours/day mean for your team's throughput?</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; padding:20px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="width:36px; height:36px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex-shrink:0;">W3</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Prototype Feedback</div>
+            <p class="body-md">Put a wire-frame/Figma prototype in front of 5 operators. Validate willingness to pay and identify critical UX blockers before building.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; padding:20px 0;">
+          <div style="width:36px; height:36px; background:var(--gold); border-radius:8px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#111; flex-shrink:0;">W4</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Pilot LOI / Design Partners</div>
+            <p class="body-md">Convert 3 operators to signed Letter of Intent for paid pilot. Align on success metrics before writing a line of code.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:24px;">
+      <div class="card-teal">
+        <div class="label teal" style="margin-bottom:16px;">Key Validation Questions</div>
+        <ul class="num-list" style="gap:16px;">
+          <li>
+            <div class="num-circle teal" style="font-size:12px;">Q1</div>
+            <div>
+              <div style="font-weight:600; font-size:14px; margin-bottom:4px;">What is the highest-friction task today?</div>
+              <p class="body-sm" style="color:rgba(255,255,255,0.6);">Confirms product priority. Rate quotes vs. document exchange vs. transit monitoring.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num-circle teal" style="font-size:12px;">Q2</div>
+            <div>
+              <div style="font-weight:600; font-size:14px; margin-bottom:4px;">What would a 50% time reduction be worth?</div>
+              <p class="body-sm" style="color:rgba(255,255,255,0.6);">Anchors pricing conversation. Willingness to pay validation.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num-circle teal" style="font-size:12px;">Q3</div>
+            <div>
+              <div style="font-weight:600; font-size:14px; margin-bottom:4px;">What would make you trust AI with this?</div>
+              <p class="body-sm" style="color:rgba(255,255,255,0.6);">Identifies control/trust requirements. Shapes human-in-the-loop design decisions.</p>
+            </div>
+          </li>
+          <li>
+            <div class="num-circle teal" style="font-size:12px;">Q4</div>
+            <div>
+              <div style="font-weight:600; font-size:14px; margin-bottom:4px;">How integrated is your current stack?</div>
+              <p class="body-sm" style="color:rgba(255,255,255,0.6);">Reveals integration complexity. Shapes API vs. plug-in vs. standalone architecture decision.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div style="padding:20px 24px; background:rgba(255,255,255,0.04); border-radius:12px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:12px;">Success = Kill or Build Signal by Day 30</div>
+        <div style="display:flex; gap:16px;">
+          <div style="flex:1; padding:14px; background:rgba(0,198,162,0.1); border-radius:10px; border:1px solid rgba(0,198,162,0.2); text-align:center;">
+            <div style="font-size:22px; font-weight:800; color:var(--teal);">3+</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">LOIs to proceed</div>
+          </div>
+          <div style="flex:1; padding:14px; background:rgba(245,166,35,0.1); border-radius:10px; border:1px solid rgba(245,166,35,0.2); text-align:center;">
+            <div style="font-size:22px; font-weight:800; color:var(--gold);">80%</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">agree on pain point</div>
+          </div>
+          <div style="flex:1; padding:14px; background:rgba(0,87,255,0.12); border-radius:10px; border:1px solid rgba(0,87,255,0.25); text-align:center;">
+            <div style="font-size:22px; font-weight:800; color:var(--sky);">$500+</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:4px;">monthly WTP signal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner">CE Creates</div>
+  <div class="slide-num">08 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 09, PRICING & COMMERCIAL MODEL
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-dark" style="padding:72px 80px; min-height:fit-content;">
+  <div class="label gold" style="margin-bottom:16px;">GTM Strategy · Commercial Model</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px;">
+    <div>
+      <h2 style="max-width:460px;">Pay per <span class="highlight-gold serif">action</span>. Every credit = time saved.</h2>
+      <p class="body-lg" style="margin-top:16px; margin-bottom:24px;">Credits are spent on AI automation actions. Operators see exactly what each credit does, pricing is self-evidently tied to value, not seat count.</p>
+
+      <div style="margin-bottom:20px;">
+        <div style="font-size:11px; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Action Credit Costs · 1 credit = $1</div>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="color:rgba(255,255,255,0.4); font-size:11px; text-align:left; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">Automation Action</th>
+              <th style="color:rgba(255,255,255,0.4); font-size:11px; text-align:center; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,0.08);">Credits</th>
+              <th style="color:rgba(255,255,255,0.4); font-size:11px; text-align:center; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,0.08);">Cost</th>
+              <th style="color:rgba(255,255,255,0.4); font-size:11px; text-align:right; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.08);">Time saved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:9px 0; font-size:13px; color:rgba(255,255,255,0.85);">Rate quote: full loop</td>
+              <td style="padding:9px 8px; font-size:13px; font-weight:700; color:var(--sky); text-align:center;">4 cr</td>
+              <td style="padding:9px 8px; font-size:13px; color:rgba(255,255,255,0.6); text-align:center;">$4</td>
+              <td style="padding:9px 0; font-size:13px; color:var(--teal); font-weight:600; text-align:right;">~45 min</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:9px 0; font-size:13px; color:rgba(255,255,255,0.85);">Document parse (PDF / email / voice)</td>
+              <td style="padding:9px 8px; font-size:13px; font-weight:700; color:var(--sky); text-align:center;">1 cr</td>
+              <td style="padding:9px 8px; font-size:13px; color:rgba(255,255,255,0.6); text-align:center;">$1</td>
+              <td style="padding:9px 0; font-size:13px; color:var(--teal); font-weight:600; text-align:right;">~15 min</td>
+            </tr>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <td style="padding:9px 0; font-size:13px; color:rgba(255,255,255,0.85);">Invoice reconciliation</td>
+              <td style="padding:9px 8px; font-size:13px; font-weight:700; color:var(--sky); text-align:center;">3 cr</td>
+              <td style="padding:9px 8px; font-size:13px; color:rgba(255,255,255,0.6); text-align:center;">$3</td>
+              <td style="padding:9px 0; font-size:13px; color:var(--teal); font-weight:600; text-align:right;">~30 min</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0; font-size:13px; color:rgba(255,255,255,0.85);">Historical benchmark query</td>
+              <td style="padding:9px 8px; font-size:13px; font-weight:700; color:var(--sky); text-align:center;">0.5 cr</td>
+              <td style="padding:9px 8px; font-size:13px; color:rgba(255,255,255,0.6); text-align:center;">$0.50</td>
+              <td style="padding:9px 0; font-size:13px; color:var(--teal); font-weight:600; text-align:right;">~10 min</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+        <div style="padding:12px 10px; background:rgba(255,255,255,0.04); border-radius:10px; border:1px solid rgba(255,255,255,0.08); text-align:center;">
+          <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.4); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">Starter</div>
+          <div style="font-size:18px; font-weight:800; color:white;">$125</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); margin-top:3px;">150 cr/mo</div>
+          <div style="font-size:10px; color:var(--muted); margin-top:4px;">&lt;100 shipments</div>
+        </div>
+        <div style="padding:12px 10px; background:rgba(0,87,255,0.1); border-radius:10px; border:1px solid rgba(0,87,255,0.25); text-align:center;">
+          <div style="font-size:10px; font-weight:700; color:var(--sky); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">Growth</div>
+          <div style="font-size:18px; font-weight:800; color:white;">$349</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); margin-top:3px;">500 cr/mo</div>
+          <div style="font-size:10px; color:var(--muted); margin-top:4px;">200–400/mo</div>
+        </div>
+        <div style="padding:12px 10px; background:rgba(245,166,35,0.1); border-radius:10px; border:1px solid rgba(245,166,35,0.25); text-align:center;">
+          <div style="font-size:10px; font-weight:700; color:var(--gold); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">Scale</div>
+          <div style="font-size:18px; font-weight:800; color:white;">$899</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); margin-top:3px;">1,500 cr/mo</div>
+          <div style="font-size:10px; color:var(--muted); margin-top:4px;">500+ /mo</div>
+        </div>
+        <div style="padding:12px 10px; background:rgba(0,198,162,0.08); border-radius:10px; border:1px solid rgba(0,198,162,0.2); text-align:center;">
+          <div style="font-size:10px; font-weight:700; color:var(--teal); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;">Enterprise</div>
+          <div style="font-size:16px; font-weight:800; color:white; margin-top:4px;">Custom</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.45); margin-top:3px;">Unlimited</div>
+          <div style="font-size:10px; color:var(--muted); margin-top:4px;">Multi-branch</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:20px;">
+      <div class="card-gold">
+        <div class="label gold" style="margin-bottom:14px;">Revenue Projections · Credits Model</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="color:rgba(255,255,255,0.4);">Milestone</th>
+              <th style="color:rgba(255,255,255,0.4);">Customers</th>
+              <th style="color:rgba(255,255,255,0.4);">Avg plan</th>
+              <th style="color:rgba(255,255,255,0.4);">MRR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Month 2</td>
+              <td><span class="badge badge-teal">3 pilots</span></td>
+              <td style="font-size:12px; color:rgba(255,255,255,0.5);">Pilot rate</td>
+              <td style="font-weight:700; color:var(--teal);">~$600</td>
+            </tr>
+            <tr>
+              <td>Month 6</td>
+              <td><span class="badge badge-blue">15</span></td>
+              <td style="font-size:12px; color:rgba(255,255,255,0.5);">Growth</td>
+              <td style="font-weight:700; color:var(--sky);">~$5K</td>
+            </tr>
+            <tr>
+              <td>Month 12</td>
+              <td><span class="badge badge-gold">30</span></td>
+              <td style="font-size:12px; color:rgba(255,255,255,0.5);">Growth–Scale</td>
+              <td style="font-weight:700; color:var(--gold);">~$16K</td>
+            </tr>
+            <tr>
+              <td>Year 2</td>
+              <td><span class="badge" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.15);">80+</span></td>
+              <td style="font-size:12px; color:rgba(255,255,255,0.5);">Scale (NRR↑)</td>
+              <td style="font-weight:700; color:white;">~$64K</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="padding:20px 24px; background:rgba(0,198,162,0.08); border-radius:12px; border:1px solid rgba(0,198,162,0.2);">
+        <div style="font-size:12px; font-weight:700; color:var(--teal); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">ROI is self-evident</div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:12px;">300 quotes sent · ~40% convert to bookings (120 invoices)</div>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+          <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px;">Credit Spend</div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span style="color:rgba(255,255,255,0.55);">Quoting: 300 requests × $4</span>
+            <span style="color:white;">$1,200</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span style="color:rgba(255,255,255,0.55);">Invoice recon: 120 bookings × $3</span>
+            <span style="color:white;">$360</span>
+          </div>
+          <div style="height:1px; background:rgba(255,255,255,0.08); margin:2px 0;"></div>
+          <div style="font-size:10px; font-weight:700; color:rgba(255,255,255,0.3); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px;">Time Saved · $12/hr GCC ops rate</div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span style="color:rgba(255,255,255,0.55);">300 × 45 min quoting</span>
+            <span style="color:white;">$2,700</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span style="color:rgba(255,255,255,0.55);">120 × 30 min invoicing</span>
+            <span style="color:white;">$720</span>
+          </div>
+          <div style="height:1px; background:rgba(255,255,255,0.08); margin:2px 0;"></div>
+          <div style="display:flex; justify-content:space-between; font-size:14px; margin-top:2px;">
+            <span style="color:var(--teal); font-weight:600;">Net saving / month</span>
+            <span style="font-weight:800; color:var(--teal); font-size:16px;">$1,860</span>
+          </div>
+        </div>
+        <div style="font-size:11px; color:rgba(255,255,255,0.4); line-height:1.5;">As conversion volume grows, operators move up tiers. NRR expands without new sales motion.</div>
+      </div>
+
+      <div style="padding:16px 20px; background:rgba(255,255,255,0.04); border-radius:10px; border:1px solid rgba(255,255,255,0.08);">
+        <div style="font-size:12px; font-weight:700; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Year 2 ARR</div>
+        <div style="font-size:32px; font-weight:900; color:white; letter-spacing:-0.02em;">~$768K</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.4); margin-top:4px;">80 customers · credits-based · NRR-driven expansion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner">CE Creates</div>
+  <div class="slide-num">09 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 10, 90-DAY PLAN
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-light" style="padding:72px 80px;">
+  <div class="label dark" style="margin-bottom:16px;">90-Day Execution Plan</div>
+  <h2 style="color:#111827; margin-bottom:8px;">Move fast. <span style="color:var(--blue);">Ship signal.</span> Adjust.</h2>
+  <p style="color:#6B7280; font-size:17px; margin-bottom:40px;">Three distinct phases, each with a hard output that unlocks the next.</p>
+
+  <div class="timeline" style="margin-bottom:48px;">
+    <div class="timeline-item">
+      <div class="timeline-dot dot-blue">1</div>
+      <h3 style="font-size:17px; color:#111827; margin-bottom:8px;">Days 1–30<br><span style="color:var(--blue);">Discover & Validate</span></h3>
+      <p style="font-size:13px; color:#6B7280; line-height:1.6;">Embed with operators · 15 interviews · Build problem map · Secure 3 LOIs</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot dot-sky">2</div>
+      <h3 style="font-size:17px; color:#111827; margin-bottom:8px;">Days 31–60<br><span style="color:var(--sky);">Build & Pilot</span></h3>
+      <p style="font-size:13px; color:#6B7280; line-height:1.6;">Ship Rate Quote MVP · Onboard 3 pilots · Measure time savings · Iterate weekly</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot dot-teal">3</div>
+      <h3 style="font-size:17px; color:#111827; margin-bottom:8px;">Days 61–90<br><span style="color:var(--teal);">Scale Signal</span></h3>
+      <p style="font-size:13px; color:#6B7280; line-height:1.6;">Convert pilots to paying · Expand to 10 customers · Lock commercial model · Raise seed</p>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px;">
+    <div class="card-light" style="border-top:3px solid var(--blue);">
+      <div style="font-size:12px; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">Days 1–30 · Discover</div>
+      <ul class="check-list dark" style="gap:10px;">
+        <li style="font-size:13px; color:#374151;">Embed with 2 CE Creates operator partners. Warm intros make mid-market LOIs achievable in 30 days with no cold outreach</li>
+        <li style="font-size:13px; color:#374151;">15 operator interviews across UAE/KSA</li>
+        <li style="font-size:13px; color:#374151;">Map top 5 workflow pain points with data</li>
+        <li style="font-size:13px; color:#374151;">Wire-frame MVP, show to 5 potential customers</li>
+        <li style="font-size:13px; color:#374151;">Sign 3 design partner LOIs</li>
+        <li style="font-size:13px; color:#374151;">Hire first full-stack / AI engineer</li>
+      </ul>
+      <div style="margin-top:16px; padding:12px 16px; background:#EFF6FF; border-radius:8px;">
+        <div style="font-size:12px; font-weight:700; color:var(--blue);">Output</div>
+        <div style="font-size:13px; color:#1D4ED8; margin-top:4px;">Validated problem statement + 3 LOIs</div>
+      </div>
+    </div>
+
+    <div class="card-light" style="border-top:3px solid var(--sky);">
+      <div style="font-size:12px; font-weight:700; color:var(--sky); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">Days 31–60 · Build</div>
+      <ul class="check-list dark" style="gap:10px;">
+        <li style="font-size:13px; color:#374151;">Ship Rate Quote Automation MVP (v0.1)</li>
+        <li style="font-size:13px; color:#374151;">Onboard 3 pilot operators on paid terms</li>
+        <li style="font-size:13px; color:#374151;">Integrate with WhatsApp Business API + email</li>
+        <li style="font-size:13px; color:#374151;">Weekly retrospectives with pilot operators</li>
+        <li style="font-size:13px; color:#374151;">Track: time-per-quote, accuracy rate, errors</li>
+        <li style="font-size:13px; color:#374151;">Identify and patch top 3 friction points</li>
+      </ul>
+      <div style="margin-top:16px; padding:12px 16px; background:#F0FDF4; border-radius:8px;">
+        <div style="font-size:12px; font-weight:700; color:#059669;">Output</div>
+        <div style="font-size:13px; color:#065F46; margin-top:4px;">Live product with 3 paying pilots + metrics</div>
+      </div>
+    </div>
+
+    <div class="card-light" style="border-top:3px solid var(--teal);">
+      <div style="font-size:12px; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">Days 61–90 · Scale</div>
+      <ul class="check-list dark" style="gap:10px;">
+        <li style="font-size:13px; color:#374151;">Convert 3 pilots to recurring credits contracts</li>
+        <li style="font-size:13px; color:#374151;">Expand to 10 paying credits customers</li>
+        <li style="font-size:13px; color:#374151;">Build ROI case study from pilot data</li>
+        <li style="font-size:13px; color:#374151;">Launch referral program within pilot network</li>
+        <li style="font-size:13px; color:#374151;">Finalize seed raise materials</li>
+        <li style="font-size:13px; color:#374151;">Begin recruitment: GTM lead + 2nd engineer</li>
+      </ul>
+      <div style="margin-top:16px; padding:12px 16px; background:#FEF9C3; border-radius:8px;">
+        <div style="font-size:12px; font-weight:700; color:#92400E;">Output</div>
+        <div style="font-size:13px; color:#78350F; margin-top:4px;">10 paying customers + $3–5K MRR + seed deck</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner dark">CE Creates</div>
+  <div class="slide-num dark">10 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 11, LONG-TERM VISION
+═══════════════════════════════════════════════════════════ -->
+<section class="slide bg-navy" style="padding:72px 80px;">
+  <div class="label" style="margin-bottom:16px;">Long-Term Vision</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;">
+    <div>
+      <h2 style="max-width:480px; line-height:1.1;">From GCC coordinator to <span class="serif highlight">global freight OS</span></h2>
+      <p class="body-lg" style="margin-top:20px; margin-bottom:36px;">The coordination layer is the beachhead. The vision is a full AI-native operating system for every freight forwarder on earth.</p>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:20px; align-items:flex-start; padding:20px; background:rgba(255,255,255,0.04); border-radius:12px; border:1px solid rgba(255,255,255,0.07);">
+          <div style="width:44px; height:44px; background:rgba(0,87,255,0.15); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🌍</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Multi-Market Expansion</div>
+            <p class="body-md">GCC → South Asia (Pakistan, India) → Southeast Asia. Follow freight lanes, not arbitrary geography. Each market is a new data flywheel.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; align-items:flex-start; padding:20px; background:rgba(255,255,255,0.04); border-radius:12px; border:1px solid rgba(255,255,255,0.07);">
+          <div style="width:44px; height:44px; background:rgba(0,198,162,0.12); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">🔗</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Network Effects</div>
+            <p class="body-md">As more forwarders join, the AI learns patterns across the entire network: rate benchmarks, carrier reliability, customs requirements. Moat compounds.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:20px; align-items:flex-start; padding:20px; background:rgba(255,255,255,0.04); border-radius:12px; border:1px solid rgba(255,255,255,0.07);">
+          <div style="width:44px; height:44px; background:rgba(245,166,35,0.12); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">💳</div>
+          <div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Embedded Financial Services</div>
+            <p class="body-md">With full visibility into shipment data, expand to invoice financing, insurance, and currency hedging. Platform ACV grows 5–10× per customer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex; flex-direction:column; gap:24px;">
+        <div style="padding:32px; background:linear-gradient(135deg, rgba(0,71,204,0.3) 0%, rgba(0,87,255,0.15) 100%); border:1px solid rgba(0,87,255,0.25); border-radius:20px;">
+          <div class="label" style="margin-bottom:16px;">Scale Milestones</div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:12px; color:var(--muted); font-weight:600;">Year 1</div>
+                <div style="font-weight:700; font-size:16px; margin-top:4px;">Prove the model</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:22px; font-weight:800; color:var(--sky);">~$200K ARR</div>
+                <div style="font-size:12px; color:var(--muted);">UAE · 30–50 customers</div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:12px; color:var(--muted); font-weight:600;">Year 2</div>
+                <div style="font-weight:700; font-size:16px; margin-top:4px;">Regional leader</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:22px; font-weight:800; color:var(--gold);">~$800K ARR</div>
+                <div style="font-size:12px; color:var(--muted);">GCC + KSA · 80+ customers</div>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:12px; color:var(--muted); font-weight:600;">Year 3–5</div>
+                <div style="font-weight:700; font-size:16px; margin-top:4px;">Category creator</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:22px; font-weight:800; color:var(--teal);">$5M+ ARR</div>
+                <div style="font-size:12px; color:var(--muted);">Multi-market · Series B</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-teal">
+          <div class="label teal" style="margin-bottom:12px;">The Defensible Moat</div>
+          <div class="tags" style="margin-bottom:12px;">
+            <span class="tag" style="background:rgba(0,198,162,0.1); border-color:rgba(0,198,162,0.2);">Proprietary ops data</span>
+            <span class="tag" style="background:rgba(0,198,162,0.1); border-color:rgba(0,198,162,0.2);">Network effects</span>
+            <span class="tag" style="background:rgba(0,198,162,0.1); border-color:rgba(0,198,162,0.2);">Workflow lock-in</span>
+            <span class="tag" style="background:rgba(0,198,162,0.1); border-color:rgba(0,198,162,0.2);">CE Creates access</span>
+            <span class="tag" style="background:rgba(0,198,162,0.1); border-color:rgba(0,198,162,0.2);">GCC-first advantage</span>
+          </div>
+          <p style="font-size:13px; color:rgba(255,255,255,0.7); line-height:1.5;">Every shipment processed trains the model. A forwarder who joins in Year 2 starts with 18 months of MENA-specific training data their competitors don't have.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brand-corner">CE Creates</div>
+  <div class="slide-num">11 / 12</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 12, CLOSING / WHY ME, WHY NOW
+═══════════════════════════════════════════════════════════ -->
+<section class="slide" style="padding:0; min-height:100vh;">
+  <div style="display:grid; grid-template-columns:1fr 1fr; min-height:100vh;">
+    <!-- Left: dark -->
+    <div style="background:#06101F; padding:80px; display:flex; flex-direction:column; justify-content:center; position:relative;">
+      <div style="position:absolute; top:0; left:0; right:0; bottom:0; background-image: radial-gradient(ellipse 60% 50% at 30% 50%, rgba(0,87,255,0.12) 0%, transparent 70%); pointer-events:none;"></div>
+
+      <div style="position:relative; z-index:1;">
+        <div class="label" style="margin-bottom:24px;">My Recommendation</div>
+        <h2 style="font-size:clamp(32px,3.5vw,52px); line-height:1.1;">Freight's operational layer is <span class="serif highlight">finally ready</span> to be automated</h2>
+        <p class="body-lg" style="margin-top:24px; margin-bottom:40px;">The technology is ready. The pain is acute. The market is growing. And CE Creates has the operator access to make validation compress from 12 months to 30 days.</p>
+
+        <div class="divider"></div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div class="num-circle">1</div>
+            <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.85);">Validate with real operators in 30 days</div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div class="num-circle">2</div>
+            <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.85);">Ship Rate Quote MVP and prove ROI</div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div class="num-circle">3</div>
+            <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.85);">Convert 3 pilots to paying credits customers in 90 days</div>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center;">
+            <div class="num-circle gold">4</div>
+            <div style="font-size:15px; font-weight:600; color:rgba(255,255,255,0.85);">Build the category-defining freight OS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: blue gradient -->
+    <div style="background:linear-gradient(160deg, #0033AA 0%, #0A1F6E 50%, #060E2A 100%); padding:80px; display:flex; flex-direction:column; justify-content:space-between; position:relative;">
+      <div style="position:absolute; top:0; left:0; right:0; bottom:0; background-image: radial-gradient(ellipse 70% 60% at 80% 20%, rgba(0,198,162,0.08) 0%, transparent 60%); pointer-events:none;"></div>
+
+      <div style="position:relative; z-index:1;">
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:48px;">
+          <div style="width:40px; height:40px; background:white; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:18px; color:var(--blue);">C</div>
+          <div>
+            <div style="font-weight:800; font-size:16px;">CE Creates</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.5); font-weight:500; letter-spacing:0.06em;">Crescent Enterprises · Venture Studio</div>
+          </div>
+        </div>
+
+        <div class="label" style="margin-bottom:20px; color:rgba(255,255,255,0.6);">Structural Advantages</div>
+
+        <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:40px;">
+          <div style="padding:18px 22px; background:rgba(255,255,255,0.08); border-radius:12px; border:1px solid rgba(255,255,255,0.1); display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-size:20px;">🏭</span>
+            <div>
+              <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Live Operator Access</div>
+              <p style="font-size:13px; color:rgba(255,255,255,0.65);">Real freight operations from day one: training data, design partners, and early customers built in.</p>
+            </div>
+          </div>
+          <div style="padding:18px 22px; background:rgba(255,255,255,0.08); border-radius:12px; border:1px solid rgba(255,255,255,0.1); display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-size:20px;">🤝</span>
+            <div>
+              <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Industry Partner Network</div>
+              <p style="font-size:13px; color:rgba(255,255,255,0.65);">CE Creates' existing industry relationships compress cold outreach to zero for initial pipeline.</p>
+            </div>
+          </div>
+          <div style="padding:18px 22px; background:rgba(255,255,255,0.08); border-radius:12px; border:1px solid rgba(255,255,255,0.1); display:flex; gap:14px; align-items:flex-start;">
+            <span style="font-size:20px;">💰</span>
+            <div>
+              <div style="font-weight:700; font-size:14px; margin-bottom:4px;">Capital & Commercial Support</div>
+              <p style="font-size:13px; color:rgba(255,255,255,0.65);">The founding team gets capital planning, commercial strategy, and GCC partner access from day one, structural advantages no cold-start competitor has.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative; z-index:1;">
+        <div style="padding:28px 32px; background:rgba(255,255,255,0.07); border-radius:16px; border:1px solid rgba(255,255,255,0.12);">
+          <div style="font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-bottom:8px;">
+            "Make freight <span style="color:var(--teal);">10× faster</span>.<br>Start in 30 days."
+          </div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.5); margin-top:12px; font-weight:500;">The Mandate</div>
+        </div>
+
+        <div style="margin-top:24px; display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:rgba(255,255,255,0.6);">Nazeeb Ahmad</div>
+            <div style="font-size:12px; color:rgba(255,255,255,0.35); margin-top:2px;">ahmad.nazeeb@gmail.com</div>
+          </div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.2); font-weight:600; letter-spacing:0.1em;">12 / 12</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
